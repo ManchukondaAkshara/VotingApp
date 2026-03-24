@@ -14,11 +14,11 @@ def deploy(
     app_spec: algokit_utils.ApplicationSpecification,
     deployer: algokit_utils.Account,
 ) -> None:
-    from smart_contracts.artifacts.votte.votte_client import (
-        VotteClient,
+    from smart_contracts.artifacts.votte.voting_client import (
+        votingclient,
     )
 
-    app_client = VotteClient(
+    app_client = votingclient(
         algod_client,
         creator=deployer,
         indexer_client=indexer_client,

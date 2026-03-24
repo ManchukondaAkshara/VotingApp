@@ -2,7 +2,7 @@
 
 smart_contracts.votte.contract.Voting.approval_program:
     intcblock 0 1
-    bytecblock "" "option1Votes" "option2Votes" "option3Votes" "option4Votes" "noOfOptions" "startsAt" "endsAt" "vote_status" "title" "description" "option1" "option2" "option3" "option4" "localState"
+    bytecblock "" "option1Votes" "option2Votes" "option3Votes" "option4Votes" "noOfOptions" "startsAt" "endsAt" "vote_status" "approved_applicant_id_hash" "title" "description" "option1" "option2" "option3" "option4" "voted_option"
     txn ApplicationID
     bnz main_after_if_else@2
     callsub __init__
@@ -14,75 +14,75 @@ main_after_if_else@2:
 
 // smart_contracts.votte.contract.Voting.__init__() -> void:
 __init__:
-    // smart_contracts/votte/contract.py:20
+    // smart_contracts/votte/contract.py:23
     // def __init__(self) -> None:
     proto 0 0
-    // smart_contracts/votte/contract.py:21
+    // smart_contracts/votte/contract.py:24
     // self.title = String("")
-    bytec 9 // "title"
+    bytec 10 // "title"
     bytec_0 // ""
     app_global_put
-    // smart_contracts/votte/contract.py:22
+    // smart_contracts/votte/contract.py:25
     // self.description = String("")
-    bytec 10 // "description"
+    bytec 11 // "description"
     bytec_0 // ""
     app_global_put
-    // smart_contracts/votte/contract.py:23
+    // smart_contracts/votte/contract.py:26
     // self.noOfOptions = UInt64(0)
     bytec 5 // "noOfOptions"
     intc_0 // 0
     app_global_put
-    // smart_contracts/votte/contract.py:24
-    // self.option1 = String("")
-    bytec 11 // "option1"
-    bytec_0 // ""
-    app_global_put
-    // smart_contracts/votte/contract.py:25
-    // self.option2 = String("")
-    bytec 12 // "option2"
-    bytec_0 // ""
-    app_global_put
-    // smart_contracts/votte/contract.py:26
-    // self.option3 = String("")
-    bytec 13 // "option3"
-    bytec_0 // ""
-    app_global_put
     // smart_contracts/votte/contract.py:27
-    // self.option4 = String("")
-    bytec 14 // "option4"
+    // self.option1 = String("")
+    bytec 12 // "option1"
     bytec_0 // ""
     app_global_put
     // smart_contracts/votte/contract.py:28
+    // self.option2 = String("")
+    bytec 13 // "option2"
+    bytec_0 // ""
+    app_global_put
+    // smart_contracts/votte/contract.py:29
+    // self.option3 = String("")
+    bytec 14 // "option3"
+    bytec_0 // ""
+    app_global_put
+    // smart_contracts/votte/contract.py:30
+    // self.option4 = String("")
+    bytec 15 // "option4"
+    bytec_0 // ""
+    app_global_put
+    // smart_contracts/votte/contract.py:31
     // self.option1Votes = UInt64(0)
     bytec_1 // "option1Votes"
     intc_0 // 0
     app_global_put
-    // smart_contracts/votte/contract.py:29
+    // smart_contracts/votte/contract.py:32
     // self.option2Votes = UInt64(0)
     bytec_2 // "option2Votes"
     intc_0 // 0
     app_global_put
-    // smart_contracts/votte/contract.py:30
+    // smart_contracts/votte/contract.py:33
     // self.option3Votes = UInt64(0)
     bytec_3 // "option3Votes"
     intc_0 // 0
     app_global_put
-    // smart_contracts/votte/contract.py:31
+    // smart_contracts/votte/contract.py:34
     // self.option4Votes = UInt64(0)
     bytec 4 // "option4Votes"
     intc_0 // 0
     app_global_put
-    // smart_contracts/votte/contract.py:32
+    // smart_contracts/votte/contract.py:35
     // self.startsAt = UInt64(0)
     bytec 6 // "startsAt"
     intc_0 // 0
     app_global_put
-    // smart_contracts/votte/contract.py:33
+    // smart_contracts/votte/contract.py:36
     // self.endsAt = UInt64(0)
     bytec 7 // "endsAt"
     intc_0 // 0
     app_global_put
-    // smart_contracts/votte/contract.py:34
+    // smart_contracts/votte/contract.py:37
     // self.vote_status = UInt64(0)
     bytec 8 // "vote_status"
     intc_0 // 0
@@ -96,15 +96,15 @@ __puya_arc4_router__:
     // class Voting(ARC4Contract):
     proto 0 1
     txn NumAppArgs
-    bz __puya_arc4_router___bare_routing@7
-    pushbytess 0x2916b6e9 0x31d5c300 0x30c6d58a // method "create_vote(string,string,uint64,string,string,string,string,uint64)void", method "vote(uint64)void", method "opt_in()void"
+    bz __puya_arc4_router___bare_routing@8
+    pushbytess 0x2916b6e9 0xed622379 0xf66809c1 0x30c6d58a // method "create_vote(string,string,uint64,string,string,string,string,uint64)void", method "register_voter(address,string)void", method "vote(uint64,string)void", method "opt_in()void"
     txna ApplicationArgs 0
-    match __puya_arc4_router___create_vote_route@2 __puya_arc4_router___vote_route@3 __puya_arc4_router___opt_in_route@4
+    match __puya_arc4_router___create_vote_route@2 __puya_arc4_router___register_voter_route@3 __puya_arc4_router___vote_route@4 __puya_arc4_router___opt_in_route@5
     intc_0 // 0
     retsub
 
 __puya_arc4_router___create_vote_route@2:
-    // smart_contracts/votte/contract.py:37
+    // smart_contracts/votte/contract.py:46
     // @abimethod()
     txn OnCompletion
     !
@@ -129,14 +129,32 @@ __puya_arc4_router___create_vote_route@2:
     extract 2 0
     txna ApplicationArgs 8
     btoi
-    // smart_contracts/votte/contract.py:37
+    // smart_contracts/votte/contract.py:46
     // @abimethod()
     callsub create_vote
     intc_1 // 1
     retsub
 
-__puya_arc4_router___vote_route@3:
-    // smart_contracts/votte/contract.py:57
+__puya_arc4_router___register_voter_route@3:
+    // smart_contracts/votte/contract.py:66
+    // @abimethod()
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    assert // can only call when not creating
+    // smart_contracts/votte/contract.py:4
+    // class Voting(ARC4Contract):
+    txna ApplicationArgs 1
+    txna ApplicationArgs 2
+    // smart_contracts/votte/contract.py:66
+    // @abimethod()
+    callsub register_voter
+    intc_1 // 1
+    retsub
+
+__puya_arc4_router___vote_route@4:
+    // smart_contracts/votte/contract.py:83
     // @abimethod()
     txn OnCompletion
     !
@@ -147,14 +165,15 @@ __puya_arc4_router___vote_route@3:
     // class Voting(ARC4Contract):
     txna ApplicationArgs 1
     btoi
-    // smart_contracts/votte/contract.py:57
+    txna ApplicationArgs 2
+    // smart_contracts/votte/contract.py:83
     // @abimethod()
     callsub vote
     intc_1 // 1
     retsub
 
-__puya_arc4_router___opt_in_route@4:
-    // smart_contracts/votte/contract.py:78
+__puya_arc4_router___opt_in_route@5:
+    // smart_contracts/votte/contract.py:108
     // @abimethod(allow_actions=['OptIn'])
     txn OnCompletion
     intc_1 // OptIn
@@ -165,18 +184,18 @@ __puya_arc4_router___opt_in_route@4:
     intc_1 // 1
     retsub
 
-__puya_arc4_router___bare_routing@7:
+__puya_arc4_router___bare_routing@8:
     // smart_contracts/votte/contract.py:4
     // class Voting(ARC4Contract):
     txn OnCompletion
-    bnz __puya_arc4_router___after_if_else@11
+    bnz __puya_arc4_router___after_if_else@12
     txn ApplicationID
     !
     assert // can only call when creating
     intc_1 // 1
     retsub
 
-__puya_arc4_router___after_if_else@11:
+__puya_arc4_router___after_if_else@12:
     // smart_contracts/votte/contract.py:4
     // class Voting(ARC4Contract):
     intc_0 // 0
@@ -185,11 +204,11 @@ __puya_arc4_router___after_if_else@11:
 
 // smart_contracts.votte.contract.Voting.create_vote(title: bytes, description: bytes, noOfOptions: uint64, option1: bytes, option2: bytes, option3: bytes, option4: bytes, endsAt: uint64) -> void:
 create_vote:
-    // smart_contracts/votte/contract.py:37-38
+    // smart_contracts/votte/contract.py:46-47
     // @abimethod()
     // def create_vote(self,title:String,description:String,noOfOptions:UInt64,option1:String,option2:String,option3:String,option4:String,endsAt:UInt64) -> None:
     proto 8 0
-    // smart_contracts/votte/contract.py:39
+    // smart_contracts/votte/contract.py:48
     // assert self.vote_status == 0, "Vote already created"
     intc_0 // 0
     bytec 8 // "vote_status"
@@ -197,7 +216,7 @@ create_vote:
     assert // check self.vote_status exists
     !
     assert // Vote already created
-    // smart_contracts/votte/contract.py:40
+    // smart_contracts/votte/contract.py:49
     // assert noOfOptions>=2 and noOfOptions<=4, "Number of options should be between 2 and 4"
     frame_dig -6
     pushint 2 // 2
@@ -214,81 +233,81 @@ create_vote_bool_false@3:
     intc_0 // 0
 
 create_vote_bool_merge@4:
-    // smart_contracts/votte/contract.py:40
+    // smart_contracts/votte/contract.py:49
     // assert noOfOptions>=2 and noOfOptions<=4, "Number of options should be between 2 and 4"
     assert // Number of options should be between 2 and 4
-    // smart_contracts/votte/contract.py:41
+    // smart_contracts/votte/contract.py:50
     // assert Global.latest_timestamp < endsAt, "Invalid end time"
     global LatestTimestamp
     frame_dig -1
     <
     assert // Invalid end time
-    // smart_contracts/votte/contract.py:42
+    // smart_contracts/votte/contract.py:51
     // self.title = title
-    bytec 9 // "title"
+    bytec 10 // "title"
     frame_dig -8
     app_global_put
-    // smart_contracts/votte/contract.py:43
+    // smart_contracts/votte/contract.py:52
     // self.description = description
-    bytec 10 // "description"
+    bytec 11 // "description"
     frame_dig -7
     app_global_put
-    // smart_contracts/votte/contract.py:44
+    // smart_contracts/votte/contract.py:53
     // self.noOfOptions = noOfOptions
     bytec 5 // "noOfOptions"
     frame_dig -6
     app_global_put
-    // smart_contracts/votte/contract.py:45
+    // smart_contracts/votte/contract.py:54
     // self.option1 = option1
-    bytec 11 // "option1"
+    bytec 12 // "option1"
     frame_dig -5
     app_global_put
-    // smart_contracts/votte/contract.py:46
+    // smart_contracts/votte/contract.py:55
     // self.option2 = option2
-    bytec 12 // "option2"
+    bytec 13 // "option2"
     frame_dig -4
     app_global_put
-    // smart_contracts/votte/contract.py:47
+    // smart_contracts/votte/contract.py:56
     // self.option3 = option3
-    bytec 13 // "option3"
+    bytec 14 // "option3"
     frame_dig -3
     app_global_put
-    // smart_contracts/votte/contract.py:48
+    // smart_contracts/votte/contract.py:57
     // self.option4 = option4
-    bytec 14 // "option4"
+    bytec 15 // "option4"
     frame_dig -2
     app_global_put
-    // smart_contracts/votte/contract.py:49
+    // smart_contracts/votte/contract.py:58
     // self.option1Votes = UInt64(0)
     bytec_1 // "option1Votes"
     intc_0 // 0
     app_global_put
-    // smart_contracts/votte/contract.py:50
+    // smart_contracts/votte/contract.py:59
     // self.option2Votes = UInt64(0)
     bytec_2 // "option2Votes"
     intc_0 // 0
     app_global_put
-    // smart_contracts/votte/contract.py:51
+    // smart_contracts/votte/contract.py:60
     // self.option3Votes = UInt64(0)
     bytec_3 // "option3Votes"
     intc_0 // 0
     app_global_put
-    // smart_contracts/votte/contract.py:52
+    // smart_contracts/votte/contract.py:61
     // self.option4Votes = UInt64(0)
     bytec 4 // "option4Votes"
     intc_0 // 0
     app_global_put
-    // smart_contracts/votte/contract.py:53
+    // smart_contracts/votte/contract.py:62
     // self.startsAt = Global.latest_timestamp
     bytec 6 // "startsAt"
     global LatestTimestamp
     app_global_put
-    // smart_contracts/votte/contract.py:54
+    // smart_contracts/votte/contract.py:63
     // self.endsAt = endsAt
     bytec 7 // "endsAt"
     frame_dig -1
     app_global_put
-    // smart_contracts/votte/contract.py:55
+    // smart_contracts/votte/contract.py:64
     // self.vote_status = UInt64(1)
     bytec 8 // "vote_status"
     intc_1 // 1
@@ -296,13 +315,81 @@ create_vote_bool_merge@4:
     retsub
 
 
-// smart_contracts.votte.contract.Voting.vote(option: uint64) -> void:
-vote:
-    // smart_contracts/votte/contract.py:57-58
+// smart_contracts.votte.contract.Voting.register_voter(voter: bytes, applicant_id: bytes) -> void:
+register_voter:
+    // smart_contracts/votte/contract.py:66-67
     // @abimethod()
-    // def vote(self, option: UInt64) -> None:
-    proto 1 0
-    // smart_contracts/votte/contract.py:59
+    // def register_voter(self, voter: arc4.Address, applicant_id: arc4.String) -> None:
+    proto 2 0
+    // smart_contracts/votte/contract.py:68
+    // assert Txn.sender == Global.creator_address, "Only the creator can register voters"
+    txn Sender
+    global CreatorAddress
+    ==
+    assert // Only the creator can register voters
+    // smart_contracts/votte/contract.py:71
+    // assert voter_account.is_opted_in(Global.current_application_id), "Voter must opt in first"
+    frame_dig -2
+    global CurrentApplicationID
+    app_opted_in
+    assert // Voter must opt in first
+    // smart_contracts/votte/contract.py:73
+    // applicant_id_hash = op.sha256(applicant_id.native.bytes)
+    frame_dig -1
+    extract 2 0
+    sha256
+    // smart_contracts/votte/contract.py:74
+    // existing_hash, is_registered = self.approved_applicant_id_hash.maybe(voter_account)
+    frame_dig -2
+    intc_0 // 0
+    bytec 9 // "approved_applicant_id_hash"
+    app_local_get_ex
+    swap
+    cover 2
+    // smart_contracts/votte/contract.py:76
+    // if is_registered:
+    bz register_voter_else_body@2
+    // smart_contracts/votte/contract.py:77
+    // assert existing_hash == applicant_id_hash, "Voter already linked to a different applicant ID"
+    frame_dig 0
+    ==
+    assert // Voter already linked to a different applicant ID
+    b register_voter_after_if_else@3
+
+register_voter_else_body@2:
+    // smart_contracts/votte/contract.py:79
+    // assert applicant_id_hash not in self.registered_applicant_id_hashes, "Applicant ID already assigned"
+    pushbytes "registered_applicant_id_hashes"
+    dig 1
+    concat
+    dup
+    box_len
+    bury 1
+    !
+    assert // Applicant ID already assigned
+    // smart_contracts/votte/contract.py:80
+    // self.approved_applicant_id_hash[voter_account] = applicant_id_hash
+    frame_dig -2
+    bytec 9 // "approved_applicant_id_hash"
+    uncover 3
+    app_local_put
+    // smart_contracts/votte/contract.py:81
+    // self.registered_applicant_id_hashes[applicant_id_hash] = UInt64(1)
+    intc_1 // 1
+    itob
+    box_put
+
+register_voter_after_if_else@3:
+    retsub
+
+
+// smart_contracts.votte.contract.Voting.vote(option: uint64, applicant_id: bytes) -> void:
+vote:
+    // smart_contracts/votte/contract.py:83-84
+    // @abimethod()
+    // def vote(self, option: UInt64, applicant_id: arc4.String) -> None:
+    proto 2 0
+    // smart_contracts/votte/contract.py:85
     // assert Global.latest_timestamp < self.endsAt, "Voting has ended"
     global LatestTimestamp
     intc_0 // 0
@@ -311,7 +398,7 @@ vote:
     assert // check self.endsAt exists
     <
     assert // Voting has ended
-    // smart_contracts/votte/contract.py:60
+    // smart_contracts/votte/contract.py:86
     // assert Global.latest_timestamp > self.startsAt, "Voting has not started"
     global LatestTimestamp
     intc_0 // 0
@@ -320,9 +407,9 @@ vote:
     assert // check self.startsAt exists
     >
     assert // Voting has not started
-    // smart_contracts/votte/contract.py:61
+    // smart_contracts/votte/contract.py:87
     // assert option>=1 and option<=self.noOfOptions, "Invalid option"
-    frame_dig -1
+    frame_dig -2
     intc_1 // 1
     >=
     bz vote_bool_false@3
@@ -330,7 +417,7 @@ vote:
     bytec 5 // "noOfOptions"
     app_global_get_ex
     assert // check self.noOfOptions exists
-    frame_dig -1
+    frame_dig -2
     >=
     bz vote_bool_false@3
     intc_1 // 1
@@ -340,27 +427,43 @@ vote_bool_false@3:
     intc_0 // 0
 
 vote_bool_merge@4:
-    // smart_contracts/votte/contract.py:61
+    // smart_contracts/votte/contract.py:87
     // assert option>=1 and option<=self.noOfOptions, "Invalid option"
     assert // Invalid option
-    // smart_contracts/votte/contract.py:63
-    // val,exist = self.localState.maybe(Txn.sender)
+    // smart_contracts/votte/contract.py:89
+    // approved_hash, is_approved = self.approved_applicant_id_hash.maybe(Txn.sender)
     txn Sender
     intc_0 // 0
-    bytec 15 // "localState"
+    bytec 9 // "approved_applicant_id_hash"
+    app_local_get_ex
+    // smart_contracts/votte/contract.py:90
+    // assert is_approved, "Sender is not approved to vote"
+    assert // Sender is not approved to vote
+    // smart_contracts/votte/contract.py:91
+    // assert approved_hash == op.sha256(applicant_id.native.bytes), "Applicant ID does not belong to this wallet"
+    frame_dig -1
+    extract 2 0
+    sha256
+    ==
+    assert // Applicant ID does not belong to this wallet
+    // smart_contracts/votte/contract.py:93
+    // val,exist = self.voted_option.maybe(Txn.sender)
+    txn Sender
+    intc_0 // 0
+    bytec 16 // "voted_option"
     app_local_get_ex
     bury 1
-    // smart_contracts/votte/contract.py:64
+    // smart_contracts/votte/contract.py:94
     // assert not exist, "Already voted"
     !
     assert // Already voted
-    // smart_contracts/votte/contract.py:65
-    // self.localState[Txn.sender] = option
+    // smart_contracts/votte/contract.py:95
+    // self.voted_option[Txn.sender] = option
     txn Sender
-    bytec 15 // "localState"
-    frame_dig -1
+    bytec 16 // "voted_option"
+    frame_dig -2
     app_local_put
-    // smart_contracts/votte/contract.py:66-76
+    // smart_contracts/votte/contract.py:96-106
     // match option:
     //     case 1:
     //         self.option1Votes += 1
@@ -372,14 +475,14 @@ vote_bool_merge@4:
     //         self.option4Votes += 1
     //     case _:
     //         op.exit(0)
-    frame_dig -1
+    frame_dig -2
     switch vote_switch_case_default@9 vote_switch_case_0@5 vote_switch_case_1@6 vote_switch_case_2@7 vote_switch_case_3@8
-    // smart_contracts/votte/contract.py:76
+    // smart_contracts/votte/contract.py:106
     // op.exit(0)
     err
 
 vote_switch_case_0@5:
-    // smart_contracts/votte/contract.py:68
+    // smart_contracts/votte/contract.py:98
     // self.option1Votes += 1
     intc_0 // 0
     bytec_1 // "option1Votes"
@@ -393,7 +496,7 @@ vote_switch_case_0@5:
     b vote_switch_case_next@10
 
 vote_switch_case_1@6:
-    // smart_contracts/votte/contract.py:70
+    // smart_contracts/votte/contract.py:100
     // self.option2Votes += 1
     intc_0 // 0
     bytec_2 // "option2Votes"
@@ -407,7 +510,7 @@ vote_switch_case_1@6:
     b vote_switch_case_next@10
 
 vote_switch_case_2@7:
-    // smart_contracts/votte/contract.py:72
+    // smart_contracts/votte/contract.py:102
     // self.option3Votes += 1
     intc_0 // 0
     bytec_3 // "option3Votes"
@@ -421,7 +524,7 @@ vote_switch_case_2@7:
     b vote_switch_case_next@10
 
 vote_switch_case_3@8:
-    // smart_contracts/votte/contract.py:74
+    // smart_contracts/votte/contract.py:104
     // self.option4Votes += 1
     intc_0 // 0
     bytec 4 // "option4Votes"
@@ -435,7 +538,7 @@ vote_switch_case_3@8:
     b vote_switch_case_next@10
 
 vote_switch_case_default@9:
-    // smart_contracts/votte/contract.py:76
+    // smart_contracts/votte/contract.py:106
     // op.exit(0)
     err
 

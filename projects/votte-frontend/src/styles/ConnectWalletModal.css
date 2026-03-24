@@ -15,8 +15,8 @@
 
 .modal-container {
   background: #ffffff;
-  border-radius: 8px;
-  width: 320px;
+  border-radius: 16px;
+  width: 440px;
   max-width: 90%;
   padding: 20px;
   color: #333;
@@ -53,6 +53,8 @@
   transition: background-color 0.3s, border-color 0.3s;
   border: 1px solid #ddd;
   margin-bottom: 10px;
+  min-width: 0;
+  gap: 12px;
 }
 
 .wallet-option.connected {
@@ -64,15 +66,33 @@
   background-color: #f4f4f9;
 }
 
+.wallet-option span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .wallet-icon {
   margin-left: auto;
   width: 20px;
   height: 20px;
+  flex-shrink: 0;
+}
+
+.wallet-account-list {
+  margin-bottom: 12px;
+}
+
+.wallet-account-text,
+.active-wallet-text {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .modal-footer {
   text-align: center;
   margin-top: 20px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .modal-footer a {
